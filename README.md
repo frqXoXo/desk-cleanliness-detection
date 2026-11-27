@@ -1,86 +1,127 @@
-# Study Desk Cleanliness Classification
+# DeskTidier — Study Desk Cleanliness Classification
 
-**Final Project — Pengolahan Citra Digital & Visi Komputer**  
+**Final Project — Pengolahan Citra Digital & Visi Komputer**
 
-> Klasifikasi kondisi meja belajar (*bersih/rapi* vs *berantakan*) menggunakan dataset primer dari lingkungan Universitas Brawijaya. Penelitian membandingkan pengolahan citra + Machine Learning klasik dengan Deep Learning pada citra asli dan citra hasil preprocessing.
+## 1. Ringkasan Proyek
 
+DeskTidier merupakan sistem klasifikasi kondisi kebersihan meja belajar berbasis Pengolahan Citra Digital (PCD), Machine Learning, dan Deep Learning.
 
-## Ringkasan proyek
+Sistem dirancang untuk menerima citra meja belajar dan mengklasifikasikan kondisinya ke dalam dua kelas, yaitu Bersih dan Kotor.
 
-Sistem menerima **sebuah foto meja belajar** dan memberikan prediksi kondisi meja. Target awal adalah **binary image classification**, bukan object detection. Definisi label final perlu disepakati bersama dan dikonfirmasi kepada dosen.
+Dataset utama merupakan data primer yang diakuisisi secara langsung oleh anggota kelompok di lingkungan Universitas Brawijaya. Data sintetis digunakan sebagai data tambahan untuk mendukung proses training.
 
-| Label | Definisi operasional awal (untuk ditinjau) |
+Proyek ini menggunakan pendekatan binary image classification, bukan object detection.
+
+## 2. Definisi Kelas
+
+| Kelas | Definisi |
 | --- | --- |
-| `bersih` | Meja kosong atau tertata rapi, tanpa barang/sampah yang berserakan |
-| `berantakan` | Meja dengan kertas/barang berserakan, gelas/botol bekas, atau sampah kecil menurut aturan pelabelan kelompok |
+| Bersih | Meja kosong atau memiliki barang yang tertata dengan rapi dan tidak terdapat sampah atau barang berserakan. |
+| Kotor | Meja dengan barang yang tidak tertata, kertas berserakan, sampah, atau kondisi berantakan sesuai kriteria pelabelan. |
 
-**Catatan:** Meja dengan buku/laptop yang tertata tidak otomatis dianggap kotor. 
+**Catatan:** Keberadaan laptop, buku, atau alat tulis tidak secara otomatis menyebabkan meja diklasifikasikan sebagai Kotor.
 
-## Struktur repository
+## 3. Tujuan Proyek
+
+- Mengembangkan sistem klasifikasi kondisi kebersihan meja belajar.
+- Menerapkan teknik Pengolahan Citra Digital pada dataset primer.
+- Mengembangkan model Machine Learning klasik dan Deep Learning.
+- Membandingkan performa tiga skenario eksperimen.
+- Menganalisis pengaruh preprocessing PCD terhadap performa model.
+- Menganalisis keberhasilan dan kegagalan prediksi.
+
+## 4. Skenario Eksperimen
+
+| Eksperimen | Pendekatan | Deskripsi |
+| --- | --- | --- |
+| A | PCD + Handcrafted Features + ML | Klasifikasi menggunakan fitur hasil ekstraksi citra dan algoritma Machine Learning klasik. |
+| B | Raw Image + DL | Klasifikasi menggunakan Deep Learning tanpa preprocessing PCD tambahan. |
+| C | PCD + DL | Klasifikasi menggunakan Deep Learning dengan preprocessing PCD. |
+
+Evaluasi dilakukan menggunakan metrik berikut:
+
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- Confusion Matrix
+
+Perbandingan eksperimen dilakukan menggunakan test set primer yang sama untuk memperoleh hasil evaluasi yang adil.
+
+## 5. Struktur Repository
+
+Struktur repository berikut merupakan target integrasi source code kelompok. Notebook dan hasil eksperimen akan dilengkapi secara bertahap.
 
 ```text
 desk-cleanliness-detection/
-├── README.md
-├── CONTRIBUTING.md
-├── .gitignore
-├── requirements.txt
-├── notebooks/
-│   ├── 00_AA.ipynb
-│   ├── 01_BB.ipynb
-│   └── 02_preprocessing_pcd.ipynb
-│   
-├── src/
-│   ├── __init__.py
-│   └── preprocessing.py
+├── .github/
+│   └── pull_request_template.md
+│
 ├── data/
 │   ├── README.md
 │   ├── metadata_template.csv
 │   └── splits_template.csv
-├── results/
-│   ├── figures/
-│   └── metrics/
+│
 ├── docs/
 │   ├── GIT_FLOW.md
 │   ├── COLAB_GUIDE.md
 │   └── DATA_GUIDE.md
-└── .github/
-    └── pull_request_template.md
+│
+├── notebooks/
+│   ├── 01_EDA_Preprocessing_PCD.ipynb
+│   ├── 02_Feature_Extraction_SVM.ipynb
+│   └── 04_MobileNetV2_P0_ipnyb.ipynb
+│
+├── results/
+│   ├── figures/
+│   └── metrics/
+│
+├── src/
+│   ├── __init__.py
+│   └── preprocessing.py
+│
+├── .gitignore
+├── CONTRIBUTING.md
+├── README.md
+└── requirements.txt
 ```
 
+### Keterangan Folder
 
-## Google Drive bersama
+| Folder | Fungsi |
+| --- | --- |
+| `notebooks/` | Notebook Google Colab untuk EDA, PCD, ML, DL, evaluasi, dan inferensi. |
+| `src/` | Source code Python dan fungsi yang dapat digunakan kembali. |
+| `data/` | Referensi dataset, metadata, dan pembagian dataset. |
+| `results/figures/` | Grafik, visualisasi preprocessing, dan confusion matrix. |
+| `results/metrics/` | Hasil evaluasi kuantitatif model. |
+| `docs/` | Dokumentasi teknis dan panduan kolaborasi. |
+| `.github/` | Konfigurasi dan template Pull Request. |
+
+## 6. Google Drive Bersama
+
+Dataset, model hasil training, dokumentasi akuisisi, dan hasil eksperimen disimpan dalam Google Drive bersama kelompok.
+
+[Google Drive — Computer Vision](https://drive.google.com/drive/folders/1GadVrl6WBVIJjZkpDRe3mhi87sRq3P0w)
 
 ```text
 Computer Vision/
 ├── 01_dataset/
-│   ├── raw/
-│   │   ├── bersih/
-│   │   └── berantakan/
-│   ├── processed/
-│   ├── metadata.csv
-│   └── splits.csv
+│   ├── Raw/
+│   ├── EDA[Crop Dataset Raw]/
+│   └── Dataset_Split/
+│
 ├── 02_notebook/
+│
 ├── 03_hasil_eksperimen/
+│   ├── EDA/
+│   ├── PCD/
+│   ├── ML/
+│   └── DL/
+│
 ├── 04_dokumentasi_akuisisi/
 ├── 05_presentasi/
-└── 06_laporan/
+├── 06_laporan/
+├── Synthetic_QC_Quarantine_20261117/
+└── PCD CENTRALIZED.xlsx
 ```
-
-## Git Flow 
-
-1. Clone repository ke komputer (sekali saja):
-   ```powershell
-   git clone https://github.com/frqXoXo/desk-cleanliness-detection.git
-   cd desk-cleanliness-detection
-   ```
-2. Ikuti [panduan Git Flow](docs/GIT_FLOW.md) **sebelum mengedit atau push**.
-3. Simpan perubahan pada **feature branch**, ajukan Pull Request untuk merge ke `main`.
-
-## Jadwal
-
-| Milestone | Tanggal | Target |
-| --- | --- | --- |
-| Progress 1 | 4–5 Nov 2026 | Proposal, contoh data primer, desain pipeline |
-| Progress 2 | 18–19 Nov 2026 | Mayoritas dataset, PCD, fitur, minimal dua ML klasik |
-| Progress 3 | 25–26 Nov 2026 | DL, perbandingan skenario, demo awal |
-| Final | 2–3 Des 2026 | Evaluasi, analisis, demo, PDF LaTeX, PPT, GitHub, dataset publik |
