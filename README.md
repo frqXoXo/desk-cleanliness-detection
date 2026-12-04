@@ -1,127 +1,98 @@
-# DeskTidier — Study Desk Cleanliness Classification
+# DeskTidier — Deteksi Kondisi Kebersihan Meja Belajar
 
-**Final Project — Pengolahan Citra Digital & Visi Komputer**
+**Final Project Pengolahan Citra Digital & Visi Komputer**
 
-## 1. Ringkasan Proyek
+Kelompok 7 — Teknik Informatika, Fakultas Ilmu Komputer, Universitas Brawijaya, 2026.
 
-DeskTidier merupakan sistem klasifikasi kondisi kebersihan meja belajar berbasis Pengolahan Citra Digital (PCD), Machine Learning, dan Deep Learning.
+## 1. Deskripsi Proyek
 
-Sistem dirancang untuk menerima citra meja belajar dan mengklasifikasikan kondisinya ke dalam dua kelas, yaitu Bersih dan Kotor.
+DeskTidier merupakan sistem klasifikasi citra meja belajar ke dalam dua kelas, yaitu **Bersih** dan **Kotor**, menggunakan Pengolahan Citra Digital (PCD), Machine Learning, dan Deep Learning.
 
-Dataset utama merupakan data primer yang diakuisisi secara langsung oleh anggota kelompok di lingkungan Universitas Brawijaya. Data sintetis digunakan sebagai data tambahan untuk mendukung proses training.
+Penelitian ini bertujuan membandingkan performa model klasifikasi serta menganalisis pengaruh preprocessing CLAHE terhadap hasil klasifikasi.
 
-Proyek ini menggunakan pendekatan binary image classification, bukan object detection.
+## 2. Anggota Kelompok
 
-## 2. Definisi Kelas
+| Anggota | Kontribusi |
+|---|---|
+| Faruqi Akbar | Akuisisi data, EDA, PCD, dan MobileNetV2 P0 |
+| Muhamad Fahry Pratama Putra | Akuisisi data, ekstraksi fitur, SVM, dan MobileNetV2 P1 |
+| Muhammad Zaid Robbani | Akuisisi data, Random Forest, evaluasi, dan web demo |
 
-| Kelas | Definisi |
-| --- | --- |
-| Bersih | Meja kosong atau memiliki barang yang tertata dengan rapi dan tidak terdapat sampah atau barang berserakan. |
-| Kotor | Meja dengan barang yang tidak tertata, kertas berserakan, sampah, atau kondisi berantakan sesuai kriteria pelabelan. |
+## 3. Dataset
 
-**Catatan:** Keberadaan laptop, buku, atau alat tulis tidak secara otomatis menyebabkan meja diklasifikasikan sebagai Kotor.
+Dataset primer diakuisisi secara langsung oleh seluruh anggota kelompok di lingkungan Universitas Brawijaya.
 
-## 3. Tujuan Proyek
+| Jenis Dataset | Bersih | Kotor | Total |
+|---|---:|---:|---:|
+| Primer | 170 | 180 | 350 |
+| Sintetis | 296 | 158 | 454 |
+| **Total** | **466** | **338** | **804** |
 
-- Mengembangkan sistem klasifikasi kondisi kebersihan meja belajar.
-- Menerapkan teknik Pengolahan Citra Digital pada dataset primer.
-- Mengembangkan model Machine Learning klasik dan Deep Learning.
-- Membandingkan performa tiga skenario eksperimen.
-- Menganalisis pengaruh preprocessing PCD terhadap performa model.
-- Menganalisis keberhasilan dan kegagalan prediksi.
+Pembagian dataset terdiri atas 698 citra training, 52 citra validation, dan 54 citra testing. Data sintetis hanya digunakan pada training.
+
+### Akses Dataset
+
+- [Dataset Primer](https://drive.google.com/drive/folders/1Aj3Ve0zNxDMIFby_qX574enZ27jwxaR5)
+- [Dataset Split](https://drive.google.com/drive/folders/1Hgyg_DLWT7H6XNMbst3Q58y9a-ClDT4H)
+- [Dokumentasi Akuisisi](https://drive.google.com/drive/folders/1DE7DpkYgDaBD3ANLZWAhDDsFe-VrLR_U)
+- [Google Drive Kelompok](https://drive.google.com/drive/folders/1GadVrl6WBVIJjZkpDRe3mhi87sRq3P0w)
 
 ## 4. Skenario Eksperimen
 
-| Eksperimen | Pendekatan | Deskripsi |
-| --- | --- | --- |
-| A | PCD + Handcrafted Features + ML | Klasifikasi menggunakan fitur hasil ekstraksi citra dan algoritma Machine Learning klasik. |
-| B | Raw Image + DL | Klasifikasi menggunakan Deep Learning tanpa preprocessing PCD tambahan. |
-| C | PCD + DL | Klasifikasi menggunakan Deep Learning dengan preprocessing PCD. |
+| Eksperimen | Pendekatan | Algoritma |
+|---|---|---|
+| A | PCD + Handcrafted Features + ML | SVM dan Random Forest |
+| B | Raw Image + Deep Learning | MobileNetV2 P0 |
+| C | PCD (CLAHE) + Deep Learning | MobileNetV2 P1 |
 
-Evaluasi dilakukan menggunakan metrik berikut:
+Ekstraksi fitur Machine Learning menggunakan HSV Histogram, Local Binary Pattern (LBP), dan Sobel dengan total 78 fitur.
 
-- Accuracy
-- Precision
-- Recall
-- F1-score
-- Confusion Matrix
+## 5. Hasil Eksperimen
 
-Perbandingan eksperimen dilakukan menggunakan test set primer yang sama untuk memperoleh hasil evaluasi yang adil.
+Evaluasi dilakukan menggunakan 54 citra testing primer yang sama.
 
-## 5. Struktur Repository
+| Model | Accuracy | Macro F1 |
+|---|---:|---:|
+| SVM P0 | 75,93% | 75,24% |
+| SVM P1 | 79,63% | 79,45% |
+| Random Forest P0 | 68,52% | 68,51% |
+| Random Forest P1 | 75,93% | 75,92% |
+| MobileNetV2 P0 | 81,48% | 81,07% |
+| **MobileNetV2 P1** | **87,04%** | **86,82%** |
 
-Struktur repository berikut merupakan target integrasi source code kelompok. Notebook dan hasil eksperimen akan dilengkapi secara bertahap.
+MobileNetV2 dengan CLAHE menghasilkan performa testing tertinggi. Namun, peningkatan terhadap baseline belum signifikan secara statistik berdasarkan uji McNemar (p = 0,375).
+
+## 6. Struktur Repository
 
 ```text
 desk-cleanliness-detection/
 ├── .github/
-│   └── pull_request_template.md
-│
+├── appDemo/
 ├── data/
-│   ├── README.md
-│   ├── metadata_template.csv
-│   └── splits_template.csv
-│
-├── docs/
-│   ├── GIT_FLOW.md
-│   ├── COLAB_GUIDE.md
-│   └── DATA_GUIDE.md
-│
 ├── notebooks/
-│   ├── 01_EDA_Preprocessing_PCD.ipynb
-│   ├── 02_Feature_Extraction_SVM.ipynb
-│   └── 04_MobileNetV2_P0_ipnyb.ipynb
-│
-├── results/
-│   ├── figures/
-│   └── metrics/
-│
-├── src/
-│   ├── __init__.py
-│   └── preprocessing.py
-│
 ├── .gitignore
 ├── CONTRIBUTING.md
 ├── README.md
 └── requirements.txt
 ```
 
-### Keterangan Folder
+| Folder | Keterangan |
+|---|---|
+| [notebooks/](notebooks/) | Source code dataset splitting, EDA, PCD, ML, DL, dan evaluasi |
+| [data/](data/) | Metadata dan manifest dataset |
+| [appDemo/](appDemo/) | Direktori aplikasi web DeskTidier |
 
-| Folder | Fungsi |
-| --- | --- |
-| `notebooks/` | Notebook Google Colab untuk EDA, PCD, ML, DL, evaluasi, dan inferensi. |
-| `src/` | Source code Python dan fungsi yang dapat digunakan kembali. |
-| `data/` | Referensi dataset, metadata, dan pembagian dataset. |
-| `results/figures/` | Grafik, visualisasi preprocessing, dan confusion matrix. |
-| `results/metrics/` | Hasil evaluasi kuantitatif model. |
-| `docs/` | Dokumentasi teknis dan panduan kolaborasi. |
-| `.github/` | Konfigurasi dan template Pull Request. |
+## 7. Cara Menjalankan
 
-## 6. Google Drive Bersama
+Notebook penelitian dapat dibuka menggunakan Google Colab atau Jupyter Notebook.
 
-Dataset, model hasil training, dokumentasi akuisisi, dan hasil eksperimen disimpan dalam Google Drive bersama kelompok.
+1. Akses dataset melalui tautan Google Drive.
+2. Buka notebook pada folder `notebooks/`.
+3. Sesuaikan path dataset dengan lokasi penyimpanan.
+4. Jalankan notebook sesuai urutan eksperimen.
 
-[Google Drive — Computer Vision](https://drive.google.com/drive/folders/1GadVrl6WBVIJjZkpDRe3mhi87sRq3P0w)
+Panduan aplikasi web tersedia pada direktori [appDemo/](appDemo/).
 
-```text
-Computer Vision/
-├── 01_dataset/
-│   ├── Raw/
-│   ├── EDA[Crop Dataset Raw]/
-│   └── Dataset_Split/
-│
-├── 02_notebook/
-│
-├── 03_hasil_eksperimen/
-│   ├── EDA/
-│   ├── PCD/
-│   ├── ML/
-│   └── DL/
-│
-├── 04_dokumentasi_akuisisi/
-├── 05_presentasi/
-├── 06_laporan/
-├── Synthetic_QC_Quarantine_20261117/
-└── PCD CENTRALIZED.xlsx
-```
+---
+
+**DeskTidier — Kelompok 7 | FILKOM Universitas Brawijaya © 2026**
