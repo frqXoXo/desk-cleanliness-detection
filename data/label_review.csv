@@ -1,0 +1,9 @@
+filename,split,current_class,angle,status,review_reason,exclude_as_generation_source,recommended_action
+Z_078_B_A_Crop.jpg,Training,Bersih,A,LABEL_REVIEW_REQUIRED,"Permukaan meja berisi laptop bertumpuk, kabel kusut, dan benda tersebar.",True,Review manusia; jangan ubah nama atau label primer otomatis.
+Z_078_B_D_Crop.jpg,Training,Bersih,D,LABEL_REVIEW_REQUIRED,Pasangan diagonal memperlihatkan laptop bertumpuk dan kabel kusut.,True,Review manusia; jangan ubah nama atau label primer otomatis.
+Z_063_B_A_Crop.jpg,Validation,Bersih,A,LABEL_REVIEW_REQUIRED,"Batas kelas; jaket dan beberapa lembar kertas menutup sebagian meja, tetapi susunan masih terkelompok.",False,Review manusia; jangan ubah nama atau label primer otomatis.
+Z_063_B_D_Crop.jpg,Validation,Bersih,D,LABEL_REVIEW_REQUIRED,Pasangan sudut D dari kasus batas kelas Z_063.,False,Review manusia; jangan ubah nama atau label primer otomatis.
+Z_064_B_A_Crop.jpg,Validation,Bersih,A,LABEL_REVIEW_REQUIRED,Batas kelas; tas dan kertas menutupi sebagian meja namun masih tersusun.,False,Review manusia; jangan ubah nama atau label primer otomatis.
+Z_064_B_D_Crop.jpg,Validation,Bersih,D,LABEL_REVIEW_REQUIRED,Pasangan sudut D dari kasus batas kelas Z_064.,False,Review manusia; jangan ubah nama atau label primer otomatis.
+Z_067_B_A_Crop.jpg,Validation,Bersih,A,LABEL_REVIEW_REQUIRED,Batas kelas; banyak benda kecil tersebar tetapi tidak tampak sebagai sampah.,False,Review manusia; jangan ubah nama atau label primer otomatis.
+Z_067_B_D_Crop.jpg,Validation,Bersih,D,LABEL_REVIEW_REQUIRED,Pasangan sudut D dari kasus batas kelas Z_067.,False,Review manusia; jangan ubah nama atau label primer otomatis.
