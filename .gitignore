@@ -36,3 +36,14 @@ data/processed/
 results/models/
 results/checkpoints/
 # Small curated charts and CSV metrics in results/ ARE allowed.
+
+# Web Application - DeskTidier
+node_modules/
+.next/
+out/
+dist/
+.vercel/
+*.tsbuildinfo
+
+# Environment variables
+!.env.example
